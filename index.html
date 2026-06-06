@@ -104,7 +104,9 @@
     inset: 0;
     background:
       radial-gradient(ellipse 70% 60% at 70% 50%, rgba(0,212,255,0.06) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,107,0,0.05) 0%, transparent 50%);
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,107,0,0.05) 0%, transparent 50%),
+      url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&auto=format&fit=crop&q=80') center/cover no-repeat;
+    background-blend-mode: normal, normal, overlay;
   }
 
   .hero-grid {
@@ -292,7 +294,10 @@
     position: absolute;
     inset: 80px;
     border-radius: 50%;
-    background: radial-gradient(circle at 40% 35%, rgba(0,212,255,0.15) 0%, rgba(14,17,24,0.9) 60%);
+    background:
+      radial-gradient(circle at 40% 35%, rgba(0,212,255,0.15) 0%, rgba(14,17,24,0.7) 60%),
+      url('https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=800&auto=format&fit=crop&q=80') center/cover no-repeat;
+    background-blend-mode: overlay;
     border: 1px solid rgba(0,212,255,0.2);
     display: flex;
     align-items: center;
@@ -482,6 +487,15 @@
     display: block;
   }
 
+  .feature-item img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    margin-bottom: 16px;
+    opacity: 0.7;
+    border: 1px solid var(--border);
+  }
+
   .feature-num {
     font-family: var(--mono);
     font-size: 9px;
@@ -580,7 +594,8 @@
   }
 
   .specs-visual {
-    background: var(--steel);
+    background: var(--steel) url('https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=1200&auto=format&fit=crop&q=80') center/cover no-repeat;
+    background-blend-mode: overlay;
     border: 1px solid var(--border);
     padding: 40px;
     position: relative;
@@ -682,12 +697,15 @@
     width: 32px; height: 32px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--steel), var(--accent));
+    background-size: cover;
+    background-position: center;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 12px;
     font-weight: 700;
     color: var(--bg);
+    overflow: hidden;
   }
 
   .voice-name { font-size: 0.8rem; font-weight: 600; }
@@ -696,7 +714,8 @@
   /* ── CTA ── */
   .cta-section {
     padding: 120px 48px;
-    background: var(--surface);
+    background: var(--surface) url('https://images.unsplash.com/photo-1509941943102-10c232535736?w=1200&auto=format&fit=crop&q=80') center/cover no-repeat;
+    background-blend-mode: overlay;
     border-top: 1px solid var(--border);
     text-align: center;
     position: relative;
@@ -926,6 +945,7 @@
     <div class="features-grid fade-up">
       <div class="feature-item">
         <span class="feature-icon">⚡</span>
+        <img src="https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=1200&auto=format&fit=crop&q=80" alt="バッテリー技術" loading="lazy">
         <div class="feature-num">FEATURE · 01</div>
         <h3>72時間バッテリー</h3>
         <p>独自の省電力アーキテクチャと大容量セルの組み合わせで、業界最長クラスの72時間駆動を実現。週に一度の充電で十分です。</p>
@@ -933,6 +953,7 @@
       </div>
       <div class="feature-item">
         <span class="feature-icon">🎯</span>
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&auto=format&fit=crop&q=80" alt="ヘルスケアセンサー" loading="lazy">
         <div class="feature-num">FEATURE · 02</div>
         <h3>医療グレードセンサー</h3>
         <p>心拍・血中酸素・皮膚温度・ストレス値を医療機器レベルの精度で常時計測。AIが最適なアドバイスを提供します。</p>
@@ -940,6 +961,7 @@
       </div>
       <div class="feature-item">
         <span class="feature-icon">🛡️</span>
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&auto=format&fit=crop&q=80" alt="アウトドア耐久" loading="lazy">
         <div class="feature-num">FEATURE · 03</div>
         <h3>MIL-SPEC 耐久性</h3>
         <p>米軍規格MIL-STD-810Hに準拠。10気圧防水・耐衝撃・耐塵。どんな過酷な環境でもあなたに寄り添います。</p>
@@ -947,6 +969,7 @@
       </div>
       <div class="feature-item">
         <span class="feature-icon">✦</span>
+        <img src="https://images.unsplash.com/photo-1535813547-99c456a41f28?w=1200&auto=format&fit=crop&q=80" alt="チタニウム素材" loading="lazy">
         <div class="feature-num">FEATURE · 04</div>
         <h3>チタニウム×サファイアガラス</h3>
         <p>航空宇宙グレードのチタニウムフレームと、傷に強いサファイアクリスタルガラス。本物の素材が生む圧倒的な質感。</p>
@@ -1034,7 +1057,7 @@
         <div class="voice-stars">★★★★★</div>
         <p>「これまで使ってきたスマートウォッチで、初めて本物だと感じた。質感が別格。仕事でもジムでも外さなくなった。」</p>
         <div class="voice-user">
-          <div class="voice-avatar">T</div>
+          <div class="voice-avatar" style="background: url('https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80') center/cover no-repeat;"></div>
           <div>
             <div class="voice-name">T.Matsumoto</div>
             <div class="voice-meta">44歳・経営者</div>
@@ -1045,7 +1068,7 @@
         <div class="voice-stars">★★★★★</div>
         <p>「バッテリーの持ちが圧倒的。出張中も充電を気にしなくていい。センサーの精度も今まで使ってきた中で一番信頼できる。」</p>
         <div class="voice-user">
-          <div class="voice-avatar">K</div>
+          <div class="voice-avatar" style="background: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200&auto=format&fit=crop&q=80') center/cover no-repeat;"></div>
           <div>
             <div class="voice-name">K.Yamada</div>
             <div class="voice-meta">51歳・エンジニア</div>
@@ -1056,7 +1079,7 @@
         <div class="voice-stars">★★★★★</div>
         <p>「スーツにも合うデザインを探していた。チタンフレームの質感は想像以上で、40代の男が身につけても恥ずかしくない。」</p>
         <div class="voice-user">
-          <div class="voice-avatar">H</div>
+          <div class="voice-avatar" style="background: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80') center/cover no-repeat;"></div>
           <div>
             <div class="voice-name">H.Tanaka</div>
             <div class="voice-meta">47歳・管理職</div>
