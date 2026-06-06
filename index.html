@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXON PRO | 次世代スマートデバイス</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+JP:wght@300;400;500;700&family=Rajdhani:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #080a0e;
+    --surface: #0e1118;
+    --surface2: #141820;
+    --steel: #1e2535;
+    --accent: #00d4ff;
+    --accent2: #ff6b00;
+    --gold: #c8922a;
+    --white: #e8edf5;
+    --muted: #6b7a96;
+    --border: rgba(0,212,255,0.12);
+    --display: 'Bebas Neue', sans-serif;
+    --head: 'Rajdhani', 'Noto Sans JP', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Noto Sans JP', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(8,10,14,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--display);
+    font-size: 1.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(0,212,255,0.4);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: var(--head);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    text-transform: uppercase;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .nav-cta {
+    font-family: var(--head);
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--bg);
+    background: var(--accent);
+    padding: 8px 20px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: box-shadow 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+
+  .nav-cta:hover { box-shadow: 0 0 20px rgba(0,212,255,0.5); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 100px 48px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 70% 50%, rgba(0,212,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,107,0,0.05) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 80% at 60% 50%, black 0%, transparent 70%);
+  }
+
+  .hero-scan {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: scan 4s linear infinite;
+    opacity: 0.3;
+  }
+
+  @keyframes scan {
+    0% { top: 0%; }
+    100% { top: 100%; }
+  }
+
+  .hero-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero-left {}
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 5px 14px;
+    margin-bottom: 28px;
+    background: rgba(0,212,255,0.05);
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: blink 1.5s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+
+  .hero-title {
+    font-family: var(--display);
+    font-size: clamp(4rem, 8vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .hero-title .accent { color: var(--accent); text-shadow: 0 0 30px rgba(0,212,255,0.5); }
+
+  .hero-subtitle {
+    font-family: var(--head);
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+  }
+
+  .hero-copy {
+    font-size: 0.95rem;
+    color: rgba(232,237,245,0.65);
+    line-height: 1.9;
+    max-width: 440px;
+    margin-bottom: 40px;
+  }
+
+  .hero-cta-wrap {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--head);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 14px 32px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    transition: box-shadow 0.3s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 0 30px rgba(0,212,255,0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    font-family: var(--head);
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+  }
+
+  .btn-secondary:hover { color: var(--white); }
+
+  /* HERO VISUAL */
+  .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .product-showcase {
+    position: relative;
+    width: 380px;
+    height: 380px;
+  }
+
+  .showcase-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: rotate linear infinite;
+  }
+
+  .showcase-ring-1 {
+    inset: 0;
+    border-color: rgba(0,212,255,0.15);
+    animation-duration: 20s;
+  }
+
+  .showcase-ring-2 {
+    inset: 30px;
+    border-color: rgba(0,212,255,0.1);
+    animation-duration: 15s;
+    animation-direction: reverse;
+  }
+
+  .showcase-ring-3 {
+    inset: 60px;
+    border-color: rgba(255,107,0,0.08);
+    animation-duration: 25s;
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .showcase-center {
+    position: absolute;
+    inset: 80px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 40% 35%, rgba(0,212,255,0.15) 0%, rgba(14,17,24,0.9) 60%);
+    border: 1px solid rgba(0,212,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    box-shadow:
+      0 0 40px rgba(0,212,255,0.08),
+      inset 0 0 40px rgba(0,0,0,0.5);
+  }
+
+  .showcase-label {
+    font-family: var(--display);
+    font-size: 2.5rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-shadow: 0 0 20px rgba(0,212,255,0.6);
+    line-height: 1;
+  }
+
+  .showcase-sub {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    margin-top: 6px;
+  }
+
+  .showcase-dots {
+    position: absolute;
+  }
+
+  .showcase-dot {
+    position: absolute;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    margin-top: 48px;
+  }
+
+  .hero-stat {}
+
+  .hero-stat-num {
+    font-family: var(--display);
+    font-size: 2rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .hero-stat-label {
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  /* ── PROBLEM ── */
+  .problem-section {
+    padding: 120px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+
+  .sec-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    opacity: 0.7;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sec-eyebrow::after {
+    content: '';
+    flex: 1;
+    max-width: 48px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .sec-title {
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+
+  .sec-title .accent { color: var(--accent); }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .problem-card {
+    border: 1px solid rgba(255,107,0,0.15);
+    padding: 28px;
+    background: rgba(255,107,0,0.03);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .problem-card:hover { border-color: rgba(255,107,0,0.4); }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent2);
+    opacity: 0.5;
+  }
+
+  .problem-num {
+    font-family: var(--display);
+    font-size: 3rem;
+    color: rgba(255,107,0,0.15);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .problem-card h3 {
+    font-family: var(--head);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .problem-card p { font-size: 0.825rem; color: var(--muted); line-height: 1.8; }
+
+  /* ── FEATURES ── */
+  .features-section { padding: 120px 48px; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 48px;
+    border: 1px solid var(--border);
+  }
+
+  .feature-item {
+    padding: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+  }
+
+  .feature-item:hover { background: var(--surface2); }
+
+  .feature-item::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .feature-item:hover::before { opacity: 1; }
+
+  .feature-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .feature-num {
+    font-family: var(--mono);
+    font-size: 9px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+
+  .feature-item h3 {
+    font-family: var(--head);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+  }
+
+  .feature-item p { font-size: 0.825rem; color: var(--muted); line-height: 1.8; }
+
+  .feature-tag {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── SPECS ── */
+  .specs-section {
+    padding: 120px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .specs-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 48px;
+  }
+
+  .specs-table { width: 100%; }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    gap: 16px;
+  }
+
+  .spec-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  .spec-value {
+    font-family: var(--head);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    text-align: right;
+  }
+
+  .spec-bar-wrap { flex: 1; margin: 0 16px; }
+
+  .spec-bar {
+    height: 2px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 1px;
+    overflow: hidden;
+  }
+
+  .spec-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), rgba(0,212,255,0.4));
+    border-radius: 1px;
+    animation: fillBar 1.5s ease forwards;
+    transform-origin: left;
+  }
+
+  @keyframes fillBar {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+
+  .specs-visual {
+    background: var(--steel);
+    border: 1px solid var(--border);
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .specs-visual::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.08) 0%, transparent 70%);
+  }
+
+  .specs-badge {
+    font-family: var(--display);
+    font-size: 5rem;
+    color: rgba(0,212,255,0.08);
+    letter-spacing: 0.1em;
+    line-height: 1;
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .specs-highlights {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+  }
+
+  .spec-highlight {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .spec-hl-num {
+    font-family: var(--display);
+    font-size: 2.2rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    min-width: 80px;
+    text-shadow: 0 0 20px rgba(0,212,255,0.3);
+  }
+
+  .spec-hl-text h4 {
+    font-family: var(--head);
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .spec-hl-text p { font-size: 0.775rem; color: var(--muted); }
+
+  /* ── VOICE ── */
+  .voice-section { padding: 120px 48px; }
+
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+
+  .voice-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: relative;
+    transition: border-color 0.3s;
+  }
+
+  .voice-card:hover { border-color: rgba(0,212,255,0.3); }
+
+  .voice-stars {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+  }
+
+  .voice-card p {
+    font-size: 0.85rem;
+    color: rgba(232,237,245,0.7);
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
+
+  .voice-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .voice-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--steel), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bg);
+  }
+
+  .voice-name { font-size: 0.8rem; font-weight: 600; }
+  .voice-meta { font-size: 10px; color: var(--muted); }
+
+  /* ── CTA ── */
+  .cta-section {
+    padding: 120px 48px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,212,255,0.05) 0%, transparent 60%);
+  }
+
+  .cta-price-wrap {
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .cta-early {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    margin-bottom: 8px;
+  }
+
+  .cta-price-original {
+    font-family: var(--head);
+    font-size: 1rem;
+    color: var(--muted);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+
+  .cta-price {
+    font-family: var(--display);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    color: var(--white);
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .cta-price span { color: var(--accent); }
+
+  .cta-price-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: var(--head);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    padding: 18px 56px;
+    text-transform: uppercase;
+    text-decoration: none;
+    clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+    transition: box-shadow 0.3s, transform 0.2s;
+    margin-top: 32px;
+    position: relative;
+  }
+
+  .cta-btn:hover {
+    box-shadow: 0 0 40px rgba(0,212,255,0.5);
+    transform: translateY(-2px);
+  }
+
+  .cta-note {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    letter-spacing: 0.1em;
+    position: relative;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 40px 48px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-logo {
+    font-family: var(--display);
+    font-size: 1.4rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    opacity: 0.6;
+  }
+
+  .footer-copy {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 80px 24px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-right { display: none; }
+    .hero-title { font-size: 4rem; }
+    .problem-section, .features-section, .specs-section, .voice-section, .cta-section { padding: 80px 24px; }
+    .problem-grid, .voice-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .specs-wrap { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AXON PRO</div>
+  <ul class="nav-links">
+    <li><a href="#problem">PROBLEM</a></li>
+    <li><a href="#features">FEATURES</a></li>
+    <li><a href="#specs">SPECS</a></li>
+    <li><a href="#voice">VOICE</a></li>
+  </ul>
+  <button class="nav-cta">支援する</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-scan"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-tag">GREENFUNDING · 2026 · 先行支援受付中</div>
+      <div class="hero-title">AXON<br><span class="accent">PRO</span></div>
+      <div class="hero-subtitle">Next Generation Smart Device</div>
+      <p class="hero-copy">
+        あなたのあらゆる情報を、手首の上で完結させる。<br>
+        ミリタリーグレードの堅牢性と、AIが学習する次世代センサーを搭載。<br>
+        男のための、本物のスマートデバイス。
+      </p>
+      <div class="hero-cta-wrap">
+        <a href="#cta" class="btn-primary">今すぐ支援する →</a>
+        <a href="#features" class="btn-secondary">詳細を見る ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">2,847</div>
+          <div class="hero-stat-label">支援者数</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">312%</div>
+          <div class="hero-stat-label">達成率</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">D-14</div>
+          <div class="hero-stat-label">残り日数</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="product-showcase">
+        <div class="showcase-ring showcase-ring-1"></div>
+        <div class="showcase-ring showcase-ring-2"></div>
+        <div class="showcase-ring showcase-ring-3"></div>
+        <div class="showcase-center">
+          <div class="showcase-label">AXON</div>
+          <div class="showcase-sub">PRO · 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<div class="problem-section" id="problem">
+  <div class="section-inner">
+    <div class="sec-eyebrow fade-up">PROBLEM</div>
+    <div class="sec-title fade-up">既存デバイスの<br><span class="accent">限界</span>を超えろ</div>
+    <div class="problem-grid fade-up">
+      <div class="problem-card">
+        <div class="problem-num">01</div>
+        <h3>バッテリーが持たない</h3>
+        <p>毎日の充電が面倒で、アクティブなシーンで電池切れの不安がつきまとう。</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">02</div>
+        <h3>センサーの精度が低い</h3>
+        <p>健康管理・運動計測で数値がズレる。正確なデータで判断したいのに信頼できない。</p>
+      </div>
+      <div class="problem-card">
+        <div class="problem-num">03</div>
+        <h3>デザインが安っぽい</h3>
+        <p>スーツにも合う、大人の男が身につけられる本物の質感と存在感が見当たらない。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<div class="features-section" id="features">
+  <div class="section-inner">
+    <div class="sec-eyebrow fade-up">FEATURES</div>
+    <div class="sec-title fade-up">AXON PROが<br>選ばれる<span class="accent">理由</span></div>
+    <div class="features-grid fade-up">
+      <div class="feature-item">
+        <span class="feature-icon">⚡</span>
+        <div class="feature-num">FEATURE · 01</div>
+        <h3>72時間バッテリー</h3>
+        <p>独自の省電力アーキテクチャと大容量セルの組み合わせで、業界最長クラスの72時間駆動を実現。週に一度の充電で十分です。</p>
+        <div class="feature-tag">AI POWER MANAGEMENT</div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🎯</span>
+        <div class="feature-num">FEATURE · 02</div>
+        <h3>医療グレードセンサー</h3>
+        <p>心拍・血中酸素・皮膚温度・ストレス値を医療機器レベルの精度で常時計測。AIが最適なアドバイスを提供します。</p>
+        <div class="feature-tag">±0.1% ACCURACY</div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🛡️</span>
+        <div class="feature-num">FEATURE · 03</div>
+        <h3>MIL-SPEC 耐久性</h3>
+        <p>米軍規格MIL-STD-810Hに準拠。10気圧防水・耐衝撃・耐塵。どんな過酷な環境でもあなたに寄り添います。</p>
+        <div class="feature-tag">MIL-STD-810H</div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">✦</span>
+        <div class="feature-num">FEATURE · 04</div>
+        <h3>チタニウム×サファイアガラス</h3>
+        <p>航空宇宙グレードのチタニウムフレームと、傷に強いサファイアクリスタルガラス。本物の素材が生む圧倒的な質感。</p>
+        <div class="feature-tag">AEROSPACE TITANIUM</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SPECS -->
+<div class="specs-section" id="specs">
+  <div class="section-inner">
+    <div class="sec-eyebrow fade-up">SPECIFICATIONS</div>
+    <div class="sec-title fade-up">スペック<span class="accent">詳細</span></div>
+    <div class="specs-wrap fade-up">
+      <div class="specs-table">
+        <div class="spec-row">
+          <span class="spec-label">BATTERY</span>
+          <div class="spec-bar-wrap"><div class="spec-bar"><div class="spec-bar-fill" style="width:95%"></div></div></div>
+          <span class="spec-value">720mAh / 72h</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">DISPLAY</span>
+          <div class="spec-bar-wrap"><div class="spec-bar"><div class="spec-bar-fill" style="width:90%"></div></div></div>
+          <span class="spec-value">1.8" AMOLED</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">WEIGHT</span>
+          <div class="spec-bar-wrap"><div class="spec-bar"><div class="spec-bar-fill" style="width:70%"></div></div></div>
+          <span class="spec-value">38g</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">WATER</span>
+          <div class="spec-bar-wrap"><div class="spec-bar"><div class="spec-bar-fill" style="width:100%"></div></div></div>
+          <span class="spec-value">10ATM</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">CONNECT</span>
+          <div class="spec-bar-wrap"><div class="spec-bar"><div class="spec-bar-fill" style="width:85%"></div></div></div>
+          <span class="spec-value">BT 5.3 / GPS</span>
+        </div>
+        <div class="spec-row">
+          <span class="spec-label">TEMP</span>
+          <div class="spec-bar-wrap"><div class="spec-bar"><div class="spec-bar-fill" style="width:80%"></div></div></div>
+          <span class="spec-value">-20°C〜60°C</span>
+        </div>
+      </div>
+      <div class="specs-visual">
+        <div class="specs-badge">AXON</div>
+        <div class="specs-highlights">
+          <div class="spec-highlight">
+            <div class="spec-hl-num">72H</div>
+            <div class="spec-hl-text">
+              <h4>業界最長バッテリー</h4>
+              <p>常時計測モードでも3日間駆動</p>
+            </div>
+          </div>
+          <div class="spec-highlight">
+            <div class="spec-hl-num">0.1%</div>
+            <div class="spec-hl-text">
+              <h4>センサー誤差</h4>
+              <p>医療グレードの計測精度</p>
+            </div>
+          </div>
+          <div class="spec-highlight">
+            <div class="spec-hl-num">10ATM</div>
+            <div class="spec-hl-text">
+              <h4>防水性能</h4>
+              <p>水深100mまで対応</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- VOICE -->
+<div class="voice-section" id="voice">
+  <div class="section-inner">
+    <div class="sec-eyebrow fade-up">BACKER'S VOICE</div>
+    <div class="sec-title fade-up">支援者の<span class="accent">声</span></div>
+    <div class="voice-grid fade-up">
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p>「これまで使ってきたスマートウォッチで、初めて本物だと感じた。質感が別格。仕事でもジムでも外さなくなった。」</p>
+        <div class="voice-user">
+          <div class="voice-avatar">T</div>
+          <div>
+            <div class="voice-name">T.Matsumoto</div>
+            <div class="voice-meta">44歳・経営者</div>
+          </div>
+        </div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p>「バッテリーの持ちが圧倒的。出張中も充電を気にしなくていい。センサーの精度も今まで使ってきた中で一番信頼できる。」</p>
+        <div class="voice-user">
+          <div class="voice-avatar">K</div>
+          <div>
+            <div class="voice-name">K.Yamada</div>
+            <div class="voice-meta">51歳・エンジニア</div>
+          </div>
+        </div>
+      </div>
+      <div class="voice-card">
+        <div class="voice-stars">★★★★★</div>
+        <p>「スーツにも合うデザインを探していた。チタンフレームの質感は想像以上で、40代の男が身につけても恥ずかしくない。」</p>
+        <div class="voice-user">
+          <div class="voice-avatar">H</div>
+          <div>
+            <div class="voice-name">H.Tanaka</div>
+            <div class="voice-meta">47歳・管理職</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section" id="cta">
+  <div class="section-inner">
+    <div class="sec-eyebrow fade-up" style="justify-content:center; gap:12px;">
+      <span>SUPPORT NOW</span>
+    </div>
+    <div class="sec-title fade-up" style="text-align:center;">今すぐ<span class="accent">支援</span>する</div>
+    <div class="cta-price-wrap fade-up">
+      <div class="cta-early">EARLY BIRD · 先行支援価格</div>
+      <div class="cta-price-original">通常価格 ¥42,800</div>
+      <div class="cta-price">¥<span>29,800</span></div>
+      <div class="cta-price-sub">税込 / 送料無料 / 2026年9月お届け予定</div>
+    </div>
+    <a href="#" class="cta-btn fade-up">GREEN FUNDING で支援する →</a>
+    <div class="cta-note fade-up">残り14日 · 先着300名限定価格</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AXON PRO</div>
+  <div class="footer-copy">© 2026 AXON TECH. SAMPLE PAGE BY KAIROS.</div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  setTimeout(() => {
+    document.querySelectorAll('.fade-up').forEach(el => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        el.classList.add('visible');
+      }
+    });
+  }, 100);
+</script>
+</body>
+</html>
